@@ -16,6 +16,9 @@ concurrency:
 jobs:
   node:
     uses: Yousefa7medmaher/reusable-workflows/.github/workflows/node-ci.yml@main
+    with:
+      # next lint has no ESLint config yet and asks interactively
+      fail-on-lint: false
 
   docker:
     needs: node
